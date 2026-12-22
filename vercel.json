@@ -12,9 +12,15 @@
         }
     ],
     "build": {
-    "env": {
-      "PIP_ONLY_BINARY": ":all:",
-      "PIP_NO_BUILD_ISOLATION": "false"
+        "env": {
+            "PIP_ONLY_BINARY": ":all:",
+            "PIP_NO_BUILD_ISOLATION": "false"
+        }
+    },
+    "git": {
+        "deploymentEnabled": {
+            "*": false,
+            "main": true
+        }
     }
-  }
 }
