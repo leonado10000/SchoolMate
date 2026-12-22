@@ -61,6 +61,7 @@ urlpatterns = [
     path('marksheet/', include('marksheet.urls')),
     path('people/', include('people.urls')),
     path('reports/', include('reports.urls')),
+    path('entity/', include('entity.urls')),
     path('term_of_use/', lambda request: render(request, 'common/term_of_use.html'), name='term_of_use'),
     path('privacy_policy/', lambda request: render(request, 'common/privacy_policy.html'), name='privacy_policy'),
     path('login/', login_page, name='login'),

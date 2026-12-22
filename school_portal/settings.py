@@ -59,7 +59,8 @@ INSTALLED_APPS = [
     'people',
     'notebooks',
     'marksheet',
-    'reports'
+    'reports',
+    'entity'
 ]
 
 MIDDLEWARE = [

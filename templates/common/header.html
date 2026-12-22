@@ -1,53 +1,212 @@
+
 {% load static %}
+
 <style>
     .navbar-custom {
-        background-color: #112D4E;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        background: #101B35;
+        padding: 10px 0;
+        box-shadow: 0 3px 14px rgba(10, 20, 40, 0.18);
+        position: relative;
+        z-index: 1000;
     }
-    .navbar-brand {
-        color: #f0f0f0 !important;
-        font-weight: bold;  
-        font-size: 1.4rem;
-        letter-spacing: 1px;
+
+    .navbar-custom .container-fluid {
+        padding-left: 24px;
+        padding-right: 24px;
     }
-    .navbar-toggler {
-        border: none;
+
+    /* Brand */
+
+    .navbar-custom .navbar-brand {
+        display: flex;
+        align-items: center;
+        padding: 4px 0;
+        margin-right: 35px;
     }
-    .navbar-toggler-icon {
-        filter: invert(1); /* makes the hamburger icon white */
+
+    .navbar-custom .navbar-brand img {
+        width: 82px;
+        height: auto;
+        object-fit: contain;
+        transition: opacity 0.2s ease;
+    }
+
+    .navbar-custom .navbar-brand:hover img {
+        opacity: 0.85;
+    }
+
+    /* Navigation */
+
+    .navbar-custom .navbar-nav {
+        align-items: center;
+        gap: 7px;
+    }
+
+    .navbar-custom .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 15px !important;
+        border-radius: 9px;
+        color: #DCE5F5 !important;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 0.2s ease,
+                    color 0.2s ease;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link:focus-visible {
+        background: rgba(255, 255, 255, 0.11);
+        color: #FFFFFF !important;
+    }
+
+    /* Logout */
+
+    .navbar-custom .logout-link {
+        margin-left: 12px;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        color: #FFFFFF !important;
+    }
+
+    .navbar-custom .logout-link:hover {
+        background: #DC4655;
+        border-color: #DC4655;
+    }
+
+    /* Hamburger */
+
+    .navbar-custom .navbar-toggler {
+        padding: 9px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        box-shadow: none;
+    }
+
+    .navbar-custom .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(100, 150, 255, 0.25);
+    }
+
+    .navbar-custom .navbar-toggler-icon {
+        filter: invert(1);
+        width: 21px;
+        height: 21px;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 991.98px) {
+
+        .navbar-custom {
+            padding: 8px 0;
+        }
+
+        .navbar-custom .container-fluid {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .navbar-custom .navbar-brand {
+            margin-right: 0;
+        }
+
+        .navbar-custom .navbar-brand img {
+            width: 75px;
+        }
+
+        .navbar-custom .navbar-collapse {
+            margin-top: 12px;
+            padding: 12px 0 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .navbar-custom .navbar-nav {
+            align-items: stretch;
+            gap: 5px;
+        }
+
+        .navbar-custom .nav-link {
+            padding: 13px 14px !important;
+            font-size: 14px;
+            border-radius: 10px;
+        }
+
+        .navbar-custom .logout-link {
+            margin: 7px 0 0;
+            justify-content: center;
+            border-radius: 10px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .navbar-custom *,
+        .navbar-custom *::before,
+        .navbar-custom *::after {
+            transition: none !important;
+        }
     }
 </style>
 
 <header>
-    <nav class="navbar navbar-expand-lg navbar-custom">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <div class="container-fluid">
-            <!-- Site Name -->
+
+            <!-- Brand -->
             <a class="navbar-brand" href="{% url 'index' %}">
-                <img style="width: 80px;" src="https://raw.githubusercontent.com/leonado10000/SchoolMate/refs/heads/master/static/Schoolmate_themed.png" alt="SM">
+                <img
+                    src="https://raw.githubusercontent.com/leonado10000/SchoolMate/refs/heads/master/static/Schoolmate_themed.png"
+                    alt="SchoolMate"
+                >
             </a>
 
-            <!-- Options Menu -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarOptions" aria-controls="navbarOptions" aria-expanded="false" aria-label="Toggle navigation">
+            <!-- Mobile Menu Toggle -->
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarOptions"
+                aria-controls="navbarOptions"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Collapsible Menu (for future items) -->
+            <!-- Navigation Links -->
             <div class="collapse navbar-collapse" id="navbarOptions">
+
                 <ul class="navbar-nav ms-auto">
+
                     <li class="nav-item">
-                        <a class="nav-link text-light" href="{% url 'all_current_terms' %}">📅 Marksheet</a>
+                        <a class="nav-link" href="{% url 'all_current_terms' %}">
+                            <span>📅</span> Marksheets
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light" href="{% url 'checks_index' %}">📓 Notebooks</a>
+                        <a class="nav-link" href="{% url 'checks_index' %}">
+                            <span>📓</span> Notebooks
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light" href="{% url 'all_students' %}">🎓 All Students</a>
+                        <a class="nav-link" href="{% url 'all_students' %}">
+                            <span>🎓</span> All Students
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light" href="{% url 'logout' %}">Logout</a>
+                        <a class="nav-link logout-link" href="{% url 'logout' %}">
+                            <span>↪</span> Logout
+                        </a>
                     </li>
+
                 </ul>
             </div>
+
         </div>
     </nav>
 </header>
