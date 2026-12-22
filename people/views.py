@@ -13,7 +13,7 @@ def class_list(request):
     """
     Display all batches/classes with links to their students.
     """
-    batches = Batch.objects.all().order_by('current_class', 'batch_id')
+    batches = Batch.objects.filter(status='active').order_by('current_class', 'batch_id')
     for batch in batches:
         batch.number_of_students = Student.objects.filter(batch=batch).count()
 
